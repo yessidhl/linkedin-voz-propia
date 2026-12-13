@@ -1,0 +1,20 @@
+{
+  "name": "voz-propia",
+  "owner": {
+    "name": "Brodny Herrera López",
+    "url": "https://brodnyherrera.com"
+  },
+  "metadata": {
+    "description": "Habilidades en español para escribir con voz propia."
+  },
+  "plugins": [
+    {
+      "name": "linkedin-voz-propia",
+      "source": "./",
+      "description": "LinkedIn con voz propia y humanizador en español. Revisores locales, sin conexión a internet.",
+      "version": "1.1.0",
+      "license": "MIT",
+      "keywords": ["linkedin", "español", "humanizador"]
+    }
+  ]
+}

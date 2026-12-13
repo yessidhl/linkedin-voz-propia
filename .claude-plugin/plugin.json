@@ -1,0 +1,13 @@
+{
+  "name": "linkedin-voz-propia",
+  "version": "1.1.0",
+  "description": "Escribir y revisar LinkedIn con voz propia, en español, más un humanizador para texto que suena a IA. Revisores locales, sin conexión a internet.",
+  "author": {
+    "name": "Brodny Herrera López",
+    "url": "https://brodnyherrera.com"
+  },
+  "homepage": "https://github.com/yessidhl/linkedin-voz-propia",
+  "repository": "https://github.com/yessidhl/linkedin-voz-propia",
+  "license": "MIT",
+  "keywords": ["linkedin", "español", "escritura", "voz", "humanizador", "marca personal"]
+}

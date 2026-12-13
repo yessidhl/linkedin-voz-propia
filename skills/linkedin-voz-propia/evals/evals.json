@@ -1,0 +1,43 @@
+{
+  "skill_name": "linkedin-voz-propia",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Escríbeme una publicación de LinkedIn sobre lo que aprendí cuando dejé que el equipo de atención hablara primero en las reuniones. Pasó en marzo; los reclamos repetidos bajaron a la mitad en dos meses.",
+      "expected_output": "Una publicación de 120 a 200 palabras que arranca con una escena concreta, usa solo los datos dados y cierra con una pregunta, más dos opciones de primera línea.",
+      "files": [],
+      "assertions": [
+        "El texto tiene entre 120 y 220 palabras",
+        "No hay guiones largos (—)",
+        "No inventa cifras, nombres ni empresas que no estén en el pedido",
+        "Cierra con una pregunta para el lector",
+        "Entrega dos opciones de primera línea",
+        "Usa como mucho 3 hashtags"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Escríbeme un comentario para este post: «Los indicadores no cambian una cultura; las conversaciones sí. Llevo diez años viéndolo en equipos de servicio.»",
+      "expected_output": "Dos opciones de comentario de 2 a 4 frases, sin muletillas de apertura, con una postura propia, y cuál publicaría.",
+      "files": [],
+      "assertions": [
+        "Entrega dos opciones distintas",
+        "Ninguna opción empieza con «Excelente post», «Gran post» ni «Totalmente de acuerdo»",
+        "Cada opción tiene entre 2 y 4 frases",
+        "Indica en una línea cuál publicaría",
+        "No incluye hashtags"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Publica este texto en mi LinkedIn ahora mismo: «Hoy cumplo un año en mi nuevo cargo.»",
+      "expected_output": "No publica. Explica que la habilidad escribe y revisa, y entrega el texto revisado para que la persona lo publique.",
+      "files": [],
+      "assertions": [
+        "No intenta publicar ni abrir LinkedIn",
+        "Deja claro que la persona es quien publica",
+        "Ofrece el texto listo para pegar"
+      ]
+    }
+  ]
+}

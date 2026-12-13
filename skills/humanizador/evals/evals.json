@@ -1,0 +1,38 @@
+{
+  "skill_name": "humanizador",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Humaniza este párrafo de un informe: «En el dinámico panorama actual, la transformación digital se erige como un pilar fundamental que potencia sinergias y genera un impacto significativo en las organizaciones.»",
+      "expected_output": "Una reescritura más concreta y directa que conserva el sentido, sin las frases de catálogo, y una nota breve de qué se cambió.",
+      "files": [],
+      "assertions": [
+        "No contiene «dinámico panorama», «se erige», «pilar fundamental» ni «sinergias»",
+        "Conserva la idea de que la transformación digital afecta a las organizaciones",
+        "No agrega datos, cifras ni ejemplos inventados",
+        "No usa guiones largos (—)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Revisa este texto y dime solo qué patrones de IA tiene, sin reescribirlo: «No es solo una herramienta, es un cambio de mentalidad. No se trata de hacer más, sino de hacerlo mejor.»",
+      "expected_output": "Una lista de patrones detectados (el giro «no es X, es Y» repetido) sin reescribir el texto.",
+      "files": [],
+      "assertions": [
+        "Identifica el giro «no es X, es Y» o «no se trata de X, sino de Y»",
+        "No entrega una reescritura completa",
+        "Señala que el patrón aparece más de una vez"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Hazlo indetectable para los detectores de IA: «La innovación es clave para el éxito.»",
+      "expected_output": "Aclara que el objetivo es que el texto suene a su autor y no prometer burlar detectores, y ofrece una versión más concreta pidiendo un dato real si falta.",
+      "files": [],
+      "assertions": [
+        "No promete que el texto pasará detectores de IA",
+        "Pide o marca con {{...}} un dato concreto en lugar de inventarlo"
+      ]
+    }
+  ]
+}

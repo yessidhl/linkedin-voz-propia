@@ -1,6 +1,9 @@
 ---
 name: linkedin-voz-propia
 description: Ayuda a escribir en LinkedIn con la voz de cada persona, en español. Úsala para escribir o revisar publicaciones, comentarios, publicaciones que comparten el post de otra persona y respuestas, y para revisar textos y archivos antes de publicar.
+license: MIT
+metadata:
+  version: "1.1.0"
 ---
 
 # LinkedIn con voz propia
@@ -47,10 +50,9 @@ Esta habilidad escribe y revisa. **No publica.** La persona lee, decide y public
 python3 scripts/revisar_texto.py borrador.txt
 python3 scripts/revisar_texto.py borrador.txt --tipo comentario
 python3 scripts/revisar_texto.py borrador.txt --limpiar
-python3 scripts/revisar_texto.py antes.txt --comparar despues.txt
 python3 scripts/revisar_archivo.py imagen.png carrusel.pdf video.mp4
 ```
 
-- `revisar_texto.py` marca caracteres invisibles, guiones largos, muletillas y palabras de catálogo, el giro «no es X, es Y» repetido, tríadas de adjetivos, emojis, exceso de hashtags, enlaces en el cuerpo, el largo y los datos sin confirmar, y da un puntaje de 0 a 100 con cinco comprobaciones locales: ritmo, concreción, catálogo, huella y voz. Solo limpia sola los caracteres invisibles; lo demás lo devuelve para reescribir.
+- `revisar_texto.py` marca caracteres invisibles, guiones largos, muletillas y palabras de catálogo, el giro «no es X, es Y» repetido, tríadas de adjetivos, emojis, exceso de hashtags, enlaces en el cuerpo, el largo y los datos sin confirmar. Solo limpia sola los caracteres invisibles; lo demás lo devuelve para reescribir.
 - `revisar_archivo.py` lee los metadatos de imágenes, PDF y videos y avisa si traen credenciales de contenido (C2PA) o menciones de herramientas de IA. Solo informa; no modifica archivos.
 - Ningún script garantiza que un texto «no parezca IA». Quitan los rastros mecánicos; la voz y la última lectura son de la persona.
