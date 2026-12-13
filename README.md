@@ -36,6 +36,10 @@ Ningún script puede garantizar que un texto «no parezca IA». Quitan los rastr
 2. Llena `plantillas/voz.md` y `plantillas/reglas.md`. Si no sabes por dónde empezar, pégale a Claude tres textos tuyos y pídele que las llene contigo.
 3. Edita `scripts/lexico.json` con tus propias muletillas y con los nombres o datos que no deben salir en tus publicaciones.
 
+## Humanizador
+
+La carpeta `skills/humanizador` trae una segunda habilidad: reescribe texto en español que suena a IA para que suene a su autor, sin cambiar lo que dice. Funciona en tres registros (académico, profesional y redes), toma la voz de dos o tres textos del propio autor y revisa 24 patrones de texto generado, del más fuerte al más débil. Es una adaptación al español de Humanizer (licencia MIT); el aviso está en `skills/humanizador/AVISO-LICENCIA.md`.
+
 ## Advertencia
 
 Automatizar LinkedIn con bots o navegadores controlados va contra sus condiciones de uso y puede restringir la cuenta. Esta habilidad entrega textos listos para que los pegues tú.
