@@ -6,7 +6,7 @@ Solo usa la biblioteca estándar y no abre conexiones de red.
 
 Historias (para no repetir la misma anécdota):
   bitacora.py historia lista
-  bitacora.py historia usar galleta --donde "comentario a Ana"
+  bitacora.py historia usar mi-historia --donde "comentario en un post de liderazgo"
   bitacora.py historia revisar --dias 7
 
 Resultados (comparados a la misma edad):
@@ -15,7 +15,7 @@ Resultados (comparados a la misma edad):
   bitacora.py resultado informe
 
 Relaciones (a quién no has vuelto a ver):
-  bitacora.py persona agregar "Ana Pérez" --relacion "1er grado, branding" --fecha 2026-12-07
+  bitacora.py persona agregar "Nombre Apellido" --relacion "1er grado, su tema" --fecha 2027-01-15
   bitacora.py persona pendientes --dias 14
 
 Prioridad de comentarios (a partir de un CSV con posts candidatos):
