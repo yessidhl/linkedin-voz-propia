@@ -70,6 +70,45 @@ Esta habilidad escribe y revisa. **No publica.** La persona lee, decide y public
 - Ordena mensajes e invitaciones en: oportunidad (empleo, cliente, alianza), reclutador, colega, pedido, publicidad o automático.
 - Para cada uno, una línea con qué es y por qué, y un borrador de respuesta solo para los que vale la pena contestar. Nada se envía sin aprobación.
 
+### 13. Embudo hacia los objetivos
+- Cada publicación lleva un objetivo marcado (empleo, consultoría, libro o relación) y un siguiente paso para quien se interese: el primer comentario con el enlace a una herramienta o página de la web, o una pregunta que invite a escribir.
+- En cada quincena, revisar el balance con `bitacora.py resultado informe`: que ningún objetivo quede sin publicaciones dos quincenas seguidas.
+- El perfil cierra el camino: titular, destacados y el enlace a la web tienen que responder «¿y esta persona qué hace por mí?».
+
+### 14. Revisión de riesgo antes de publicar
+- Nombres de personas o empresas que no deben aparecer, información confidencial de empleadores o clientes, afirmaciones sin prueba, temas de salud o política, y datos que no coinciden con la hoja de vida (fechas, cifras, cargos).
+- Si algo de eso aparece, se marca y se pregunta. No se suaviza a escondidas.
+
+### 15. Prueba de la firma
+- Reemplaza mentalmente el nombre del autor por el de otra persona de su sector. Si el texto sigue funcionando igual, le falta algo que solo la persona puede decir: una historia, un dato, una frase propia o una postura. Se agrega antes de seguir.
+
+### 16. Accesibilidad e idiomas
+- Toda imagen o lámina lleva texto alternativo de una o dos frases que diga lo que muestra.
+- Cuando una pieza interese a reclutadores o clientes de fuera, se ofrece una versión en inglés sencilla y directa, sin frases que la persona no diría en una entrevista.
+
+### 17. Reciclar lo que funcionó
+- Cada 60 a 90 días, la idea que mejor rindió vuelve en otro formato (de texto a carrusel, de comentario a publicación, de publicación a artículo), con algo nuevo. No se vuelve a publicar igual.
+- Un comentario que llegó lejos (uno con miles de impresiones) es materia prima para una publicación propia.
+
+### 18. Relaciones
+- La red cercana pesa más que el algoritmo. Cada semana, `bitacora.py persona pendientes --dias 14` muestra con quién no ha habido contacto, y parte de los comentarios va a esas personas, cuando tengan algo de su tema.
+- Después de cada interacción importante: `bitacora.py persona agregar "Nombre"`.
+
+## Bitácora local
+
+`scripts/bitacora.py` guarda en `datos/` (CSV) las historias y cuándo se usaron, los resultados medidos a la misma edad, las personas clave y la prioridad de los posts candidatos para comentar. No se conecta a nada.
+
+```bash
+python3 scripts/bitacora.py historia lista
+python3 scripts/bitacora.py historia usar galleta-horno --donde "post 6-ene"
+python3 scripts/bitacora.py resultado agregar --fecha 2027-01-06 --tipo publicacion --formato imagen --tema competencias --objetivo consultoria --horas 24 --impresiones 80 --reacciones 3 --comentarios 1
+python3 scripts/bitacora.py resultado informe --seguidores 1000
+python3 scripts/bitacora.py persona pendientes --dias 14
+python3 scripts/bitacora.py priorizar candidatos.csv
+```
+
+Rutina: anotar cada historia que se use, cada resultado a las 24 horas y a los 3 días, y antes de proponer comentarios, priorizar los candidatos.
+
 ### 7. Revisión antes de publicar (obligatoria)
 
 ```bash
