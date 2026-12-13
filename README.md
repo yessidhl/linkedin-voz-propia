@@ -14,6 +14,11 @@ Escribe y revisa. **No publica.** Tú lees, decides y publicas.
 | Respuestas | El orden para responder en tus propios posts durante la primera hora. |
 | Plan quincenal | Qué publicar, cuándo y con quién conversar en las próximas dos semanas. |
 | Análisis | Qué funcionó y qué no, con números comparables. |
+| Perfil | Puntaje de 100 por partes y reescritura de lo que más pierde. |
+| Carrusel | Texto lámina por lámina y la publicación que lo acompaña. |
+| Reutilizar | De un texto largo, varias publicaciones que se sostienen solas. |
+| Mensajes directos | Invitaciones y primeros mensajes sin vender, con dos seguimientos como máximo. |
+| Bandeja | Ordena mensajes e invitaciones y propone respuestas solo donde vale la pena. |
 | Revisión antes de publicar | Dos scripts que revisan el texto y los archivos. |
 
 ## Los dos revisores
@@ -27,7 +32,7 @@ python3 skills/linkedin-voz-propia/scripts/revisar_texto.py borrador.txt --limpi
 python3 skills/linkedin-voz-propia/scripts/revisar_archivo.py imagen.png carrusel.pdf video.mp4
 ```
 
-- **revisar_texto.py** marca caracteres invisibles, guiones largos, aperturas genéricas, palabras de catálogo, el giro «no es X, es Y» repetido, tríadas de adjetivos, emojis, exceso de hashtags, enlaces en el cuerpo, el largo y los datos sin confirmar. Solo limpia por su cuenta los caracteres invisibles; lo demás te lo devuelve para que lo reescribas con criterio.
+- **revisar_texto.py** marca caracteres invisibles, guiones largos, aperturas genéricas, palabras de catálogo, el giro «no es X, es Y» repetido, tríadas de adjetivos, emojis, exceso de hashtags, enlaces en el cuerpo, el largo y los datos sin confirmar, y da un puntaje de 0 a 100 con cinco comprobaciones locales (ritmo, concreción, catálogo, huella y voz). No es un detector de IA ni consulta ninguno. Solo limpia por su cuenta los caracteres invisibles; lo demás te lo devuelve para que lo reescribas con criterio.
 - **revisar_archivo.py** lee los metadatos de imágenes, PDF y videos y avisa si traen credenciales de contenido (C2PA) o menciones de herramientas de IA. Solo informa.
 
 Ningún script puede garantizar que un texto «no parezca IA». Quitan los rastros mecánicos; la voz es tuya.

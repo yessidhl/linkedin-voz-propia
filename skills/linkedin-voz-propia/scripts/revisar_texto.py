@@ -164,10 +164,60 @@ def revisar(texto, tipo, lex):
     return hallazgos, palabras
 
 
+PRIMERA_PERSONA = re.compile(r"\b(yo|me|mi|mis|conmigo|nosotros|nos|nuestro|nuestra|he|hice|aprend\w*|trabaj[eé]|dirig[ií]|i|my|we|our)\b", re.I)
+
+
+def barra(v):
+    n = int(round(v / 100 * 20))
+    return "#" * n + "." * (20 - n)
+
+
+def puntaje(texto, lex):
+    """Cinco comprobaciones locales, de 0 a 100 (más alto = más humano)."""
+    bajo = texto.lower()
+    palabras = max(1, len(re.findall(r"\b\w+\b", texto)))
+    res = {}
+    # RITMO: variación del largo de las oraciones
+    largos = [len(o.split()) for o in oraciones(texto)]
+    if len(largos) >= 3:
+        media = sum(largos) / len(largos)
+        cv = ((sum((x - media) ** 2 for x in largos) / len(largos)) ** 0.5) / media if media else 0
+        res["RITMO"] = min(100.0, cv / 0.6 * 100)
+    else:
+        res["RITMO"] = 70.0
+    # CONCRECIÓN: cifras y nombres propios por cada 100 palabras
+    cifras = len(re.findall(r"\d+", texto))
+    propios = len(re.findall(r"(?<![.!?¿¡]\s)(?<!^)\b[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}", texto, flags=re.M))
+    densidad = (cifras + propios) / palabras * 100
+    res["CONCRECIÓN"] = min(100.0, densidad / 3 * 100)
+    # CATÁLOGO: frases del léxico por cada 100 palabras
+    hits = 0
+    for info in lex["grupos"].values():
+        for f in info["frases"]:
+            hits += len(re.findall(r"(?<!\w)" + re.escape(f) + r"(?!\w)", bajo))
+    res["CATÁLOGO"] = max(0.0, 100 - hits / palabras * 100 * 40)
+    # HUELLA: invisibles, guiones largos, comillas inglesas, puntos suspensivos de un carácter
+    inv = sum(1 for c in texto if c in INVISIBLES or es_tag(c))
+    huella = inv * 4 + texto.count("\u2014") * 2 + len(re.findall("[\u201c\u201d\u2018\u2019]", texto)) + texto.count("\u2026")
+    res["HUELLA"] = max(0.0, 100 - huella / max(1, len(texto)) * 1000 * 25)
+    # VOZ: primera persona y estructuras típicas
+    voz = 60.0 if PRIMERA_PERSONA.search(texto) else 30.0
+    nox = len(re.findall(r"\bno (es|son)\b[^.?!\n]{1,80}[,;:]\s*(es|son|sino)\b", bajo))
+    tri = len(re.findall(r"\b\w+,\s+\w+\s+y\s+\w+\b", bajo))
+    voz += 40 if nox <= 1 else 0
+    voz -= 15 * max(0, tri - 1)
+    res["VOZ"] = max(0.0, min(100.0, voz))
+    valores = list(res.values())
+    total = 0.6 * (sum(valores) / len(valores)) + 0.4 * min(valores)
+    veredicto = "LISTO" if total >= 80 else ("REVISAR" if total >= 60 else "MARCADO")
+    return res, total, veredicto
+
+
 def main():
     ap = argparse.ArgumentParser(description="Revisión local de un borrador de LinkedIn (sin red).")
     ap.add_argument("archivo")
     ap.add_argument("--tipo", choices=["publicacion", "comentario"], default="publicacion")
+    ap.add_argument("--comparar", help="otro borrador para comparar el puntaje")
     ap.add_argument("--limpiar", action="store_true", help="escribe una copia sin caracteres invisibles ni espacios raros")
     a = ap.parse_args()
 
@@ -183,15 +233,25 @@ def main():
         print(f"Quité {n} caracteres. Copia limpia: {destino}")
         texto = limpio
 
-    hallazgos, palabras = revisar(texto, a.tipo, cargar_lexico())
+    lex = cargar_lexico()
+    hallazgos, palabras = revisar(texto, a.tipo, lex)
+    res, total, veredicto = puntaje(texto, lex)
     orden = {"ALTO": 0, "MEDIO": 1, "BAJO": 2}
     hallazgos.sort(key=lambda h: orden[h[0]])
-    print(f"Tipo: {a.tipo} · {palabras} palabras")
-    if not hallazgos:
+    print(f"Tipo: {a.tipo} · {palabras} palabras\n")
+    for k, v in res.items():
+        print(f"  {k:<11} {barra(v)} {v:5.1f}")
+    print(f"  {'-' * 40}\n  {'PUNTAJE':<11} {barra(total)} {total:5.1f}  {veredicto}\n")
+    print("  (Heurísticas locales, no un detector. Más alto = menos rastros mecánicos.)\n")
+    if not hallazgos and not a.comparar:
         print("Sin hallazgos. Igual, la última lectura es tuya.")
         return 0
     for g, m in hallazgos:
         print(f"[{g}] {m}")
+    if a.comparar:
+        with open(a.comparar, encoding="utf-8") as f:
+            _, t2, v2 = puntaje(unicodedata.normalize("NFC", f.read()), lex)
+        print(f"\nComparación: {total:.1f} → {t2:.1f} ({t2 - total:+.1f}) {v2}")
     altos = sum(1 for g, _ in hallazgos if g == "ALTO")
     print(f"\n{altos} de prioridad alta. " + ("No está listo para programar." if altos else "Revisar lo marcado y decidir."))
     return 1 if altos else 0

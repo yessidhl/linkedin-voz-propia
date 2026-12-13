@@ -50,15 +50,36 @@ Esta habilidad escribe y revisa. **No publica.** La persona lee, decide y public
 - Calcular interacción (reacciones + comentarios + compartidos) / impresiones y alcance / seguidores.
 - Decir qué funcionó y qué cambiar, con números. Sin promesas ni explicaciones sin evidencia.
 
+### 8. Perfil
+- Revisa titular, «Acerca de», experiencia, destacados, servicios y «En busca de empleo» con esta pauta de 100 puntos: titular que dice nivel, áreas y credenciales (15); primeras tres líneas del «Acerca de» que enganchan solas (15); un resultado concreto y verificable (10); método o forma de trabajar propia (10); experiencia actual completa y coherente con la hoja de vida (10); destacados con lo mejor arriba (10); servicios activos y descritos (10); foto, portada y enlace a la web (10); datos sin contradicciones entre secciones (10).
+- Entrega el puntaje por parte, lo que más puntos pierde primero y la reescritura propuesta. la persona aprueba antes de cambiar nada.
+
+### 9. Carrusel (documento PDF)
+- 5 a 8 láminas en 1080 × 1350. La portada promete algo concreto; cada lámina dice una sola cosa; la última invita a conversar o lleva a la web.
+- Entrega el texto de cada lámina y la publicación que lo acompaña. El PDF pasa por `revisar_archivo.py` antes de subirlo.
+
+### 10. Reutilizar contenido
+- De un texto largo (una carta, una columna, una charla, una transcripción) saca 3 a 5 publicaciones que se sostengan solas, sin repetir la misma idea ni la misma historia en la misma quincena.
+- Si el texto es de un libro sin publicar, solo paráfrasis y citas cortas.
+
+### 11. Mensajes directos e invitaciones
+- Invitación de máximo 200 caracteres, con una razón real y concreta para conectar. Primer mensaje sin vender. Como máximo dos seguimientos, espaciados.
+- Nunca inventar una conexión en común, un evento compartido o haber leído algo que no se leyó. Los mensajes los envía la persona, uno por uno.
+
+### 12. Bandeja de entrada
+- Ordena mensajes e invitaciones en: oportunidad (empleo, cliente, alianza), reclutador, colega, pedido, publicidad o automático.
+- Para cada uno, una línea con qué es y por qué, y un borrador de respuesta solo para los que vale la pena contestar. Nada se envía sin aprobación.
+
 ### 7. Revisión antes de publicar (obligatoria)
 
 ```bash
 python3 scripts/revisar_texto.py borrador.txt
 python3 scripts/revisar_texto.py borrador.txt --tipo comentario
 python3 scripts/revisar_texto.py borrador.txt --limpiar
+python3 scripts/revisar_texto.py antes.txt --comparar despues.txt
 python3 scripts/revisar_archivo.py imagen.png carrusel.pdf video.mp4
 ```
 
-- `revisar_texto.py` marca caracteres invisibles, guiones largos, muletillas y palabras de catálogo, el giro «no es X, es Y» repetido, tríadas de adjetivos, emojis, exceso de hashtags, enlaces en el cuerpo, el largo y los datos sin confirmar. Solo limpia sola los caracteres invisibles; lo demás lo devuelve para reescribir.
+- `revisar_texto.py` marca caracteres invisibles, guiones largos, muletillas y palabras de catálogo, el giro «no es X, es Y» repetido, tríadas de adjetivos, emojis, exceso de hashtags, enlaces en el cuerpo, el largo y los datos sin confirmar, y da un puntaje de 0 a 100 con cinco comprobaciones locales: ritmo, concreción, catálogo, huella y voz. Solo limpia sola los caracteres invisibles; lo demás lo devuelve para reescribir.
 - `revisar_archivo.py` lee los metadatos de imágenes, PDF y videos y avisa si traen credenciales de contenido (C2PA) o menciones de herramientas de IA. Solo informa; no modifica archivos.
 - Ningún script garantiza que un texto «no parezca IA». Quitan los rastros mecánicos; la voz y la última lectura son de la persona.
