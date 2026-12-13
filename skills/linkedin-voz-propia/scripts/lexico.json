@@ -1,0 +1,105 @@
+{
+  "nota": "Léxico base en español. Edítalo con tus propias muletillas. En 'vigilar' pon nombres o datos que no deben salir en tus publicaciones.",
+  "grupos": {
+    "aperturas": {
+      "nombre": "Apertura genérica",
+      "gravedad": "ALTO",
+      "frases": [
+        "en un mundo cada vez más",
+        "en el mundo actual",
+        "en el dinámico panorama",
+        "en la era de",
+        "hoy más que nunca",
+        "en los tiempos que corren",
+        "vivimos en una época"
+      ]
+    },
+    "catalogo": {
+      "nombre": "Palabra de catálogo",
+      "gravedad": "MEDIO",
+      "frases": [
+        "sinergia",
+        "sinergias",
+        "potenciar",
+        "potencia tu",
+        "disruptivo",
+        "disruptiva",
+        "apasionado por",
+        "generar impacto",
+        "clave",
+        "sin duda",
+        "sin lugar a dudas",
+        "game changer",
+        "next level",
+        "de alto impacto",
+        "aportar valor",
+        "agregar valor",
+        "robusto",
+        "robusta",
+        "fundamental para",
+        "crucial",
+        "transformador",
+        "transformadora",
+        "empoderar",
+        "empoderamiento",
+        "en definitiva",
+        "cabe destacar",
+        "es importante destacar",
+        "vale la pena mencionar",
+        "ecosistema",
+        "paradigma",
+        "holístico",
+        "holística"
+      ]
+    },
+    "cierres": {
+      "nombre": "Cierre de frase célebre o pedido de reacción",
+      "gravedad": "MEDIO",
+      "frases": [
+        "déjalo en los comentarios",
+        "comenta si",
+        "dale like",
+        "dale me gusta",
+        "comparte si",
+        "reflexiona sobre esto",
+        "piénsalo",
+        "y tú, ¿qué opinas?",
+        "¿qué opinas?",
+        "te leo",
+        "los leo"
+      ]
+    },
+    "ia": {
+      "nombre": "Mención o firma de IA",
+      "gravedad": "ALTO",
+      "frases": [
+        "como modelo de lenguaje",
+        "generado con ia",
+        "escrito con ia",
+        "chatgpt",
+        "claude",
+        "como asistente"
+      ]
+    }
+  },
+  "aperturas_comentario": [
+    "me quedo con",
+    "gran reflexión",
+    "como bien dices",
+    "excelente post",
+    "excelente publicación",
+    "muy buen post",
+    "gran post",
+    "totalmente de acuerdo",
+    "qué buena reflexión",
+    "great post",
+    "love this",
+    "so true",
+    "couldn't agree more",
+    "this resonates"
+  ],
+  "vigilar": {
+    "nombre de una empresa": "Ejemplo: este nombre no debe aparecer en publicaciones.",
+    "+10 años": "Ejemplo: tu experiencia real es otra; corrige la cifra."
+  }
+}
